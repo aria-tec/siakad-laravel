@@ -16,6 +16,8 @@ Route::get('/mahasiswa', [MahasiswaController::class, 'tampil']);
 
 Route::post('/mahasiswa/simpan', [MahasiswaController::class, 'simpan']);
 
+Route::get('/mahasiswa/pdf', [MahasiswaController::class, 'pdf']);
+
 Route::get('/mahasiswa/{id}', [MahasiswaController::class, 'show']);
 
 Route::put('/mahasiswa/{id}', [MahasiswaController::class, 'update']);

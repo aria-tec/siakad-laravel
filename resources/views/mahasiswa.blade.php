@@ -22,6 +22,9 @@
     <div class="card-header">
         <h3 class="card-title">Daftar Mahasiswa Aktif</h3>
         <div class="card-tools">
+            <a href="/mahasiswa/pdf" class="btn btn-danger btn-sm">
+                <i class="fas fa-file-pdf"></i> Cetak PDF
+            </a>
             <a href="#" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#modalTambah">
                 <i class="fas fa-plus"></i> Tambah Data
             </a>

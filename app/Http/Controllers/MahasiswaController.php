@@ -1,9 +1,11 @@
 <?php
 
+
 namespace App\Http\Controllers;
 
 use App\Models\Mahasiswa;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class MahasiswaController extends Controller
 {
@@ -70,5 +72,12 @@ class MahasiswaController extends Controller
             'success' => true,
             'message' => 'Data berhasil dihapus'
         ]);
+    }
+
+    public function pdf()
+    {
+        $data = Mahasiswa::all(); // Mengambil semua data mahasiswa
+        $pdf = Pdf::loadview('pdf', ['data' => $data]); // Memanggil view pdf.blade.php
+        return $pdf->download('laporan-mahasiswa.pdf'); // Download file hasil generate
     }
 }
