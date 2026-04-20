@@ -18,6 +18,9 @@ Route::post('/mahasiswa/simpan', [MahasiswaController::class, 'simpan']);
 
 Route::get('/mahasiswa/pdf', [MahasiswaController::class, 'pdf']);
 
+Route::get('/mahasiswa/csv', [MahasiswaController::class, 'csv']);
+Route::get('/mahasiswa/excel', [MahasiswaController::class, 'excel']);
+
 Route::get('/mahasiswa/{id}', [MahasiswaController::class, 'show']);
 
 Route::put('/mahasiswa/{id}', [MahasiswaController::class, 'update']);

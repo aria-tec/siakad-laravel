@@ -25,6 +25,12 @@
             <a href="/mahasiswa/pdf" class="btn btn-danger btn-sm">
                 <i class="fas fa-file-pdf"></i> Cetak PDF
             </a>
+            <a href="/mahasiswa/excel" class="btn btn-success btn-sm">
+                <i class="fas fa-file-excel"></i> Excel
+            </a>
+            <a href="/mahasiswa/csv" class="btn btn-info btn-sm">
+                <i class="fas fa-file-csv"></i> CSV
+            </a>
             <a href="#" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#modalTambah">
                 <i class="fas fa-plus"></i> Tambah Data
             </a>

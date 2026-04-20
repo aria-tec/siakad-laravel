@@ -80,4 +80,50 @@ class MahasiswaController extends Controller
         $pdf = Pdf::loadview('pdf', ['data' => $data]); // Memanggil view pdf.blade.php
         return $pdf->download('laporan-mahasiswa.pdf'); // Download file hasil generate
     }
+
+    // 1. Fungsi Export CSV
+   public function csv()
+    {
+        $data = Mahasiswa::all();
+        $filename = "laporan-mahasiswa.csv";
+    
+        // Header untuk browser agar mendownload file
+        $headers = [
+            "Content-type"        => "text/csv",
+            "Content-Disposition" => "attachment; filename=$filename",
+            "Pragma"              => "no-cache",
+            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+            "Expires"             => "0"
+        ];
+
+        $callback = function() use($data) {
+            $file = fopen('php://output', 'w');
+        
+            // Baris Header CSV
+            fputcsv($file, ['NIM', 'Nama Mahasiswa', 'Program Studi']);
+
+            // Isi Data
+            foreach ($data as $mhs) {
+                $prodi = '';
+                if($mhs->id_prodi == 1) $prodi = 'Sistem Informasi';
+                elseif($mhs->id_prodi == 2) $prodi = 'Teknik Informatika';
+                elseif($mhs->id_prodi == 3) $prodi = 'Teknik Komputer';
+                elseif($mhs->id_prodi == 4) $prodi = 'TRPL';
+
+                fputcsv($file, [$mhs->nim, $mhs->nama, $prodi]);
+            }
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+}
+
+    // 2. Fungsi Export Excel (Format .xlsx/xls)
+    public function excel()
+    {
+        // Catatan: Biasanya menggunakan package Maatwebsite\Excel
+        // Untuk latihan ini, kita arahkan ke unduhan file spreadsheet
+        $data = Mahasiswa::all();
+        return view('excel', compact('data')); 
+    }
 }
