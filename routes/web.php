@@ -1,15 +1,15 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\Mahasiswa;
+use App\Http\Controllers\MahasiswaController;
 
 Route::get('/', function () {
     return view('dashboard');
 });
 
-Route::get('/mahasiswa', function () {
-    return view('mahasiswa');
-});
-
 Route::get('/dosen', function () {
     return view('dosen');
 });
+
+Route::get('/mahasiswa', [MahasiswaController::class, 'tampil']);
