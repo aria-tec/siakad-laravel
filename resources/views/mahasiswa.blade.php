@@ -6,12 +6,23 @@
     <h1>Manajemen Mahasiswa (SIAKAD)</h1>
 @endsection
 
+@section('css')
+<style>
+    .form-switch .form-check-input {
+        width: 40px;
+        height: 20px;
+        cursor: pointer;
+    }
+</style>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+@stop
+
 @section('content')
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">Daftar Mahasiswa Aktif</h3>
         <div class="card-tools">
-            <a href="#" class="btn btn-primary btn-sm">
+            <a href="#" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#modalTambah">
                 <i class="fas fa-plus"></i> Tambah Data
             </a>
             <button type="button" class="btn btn-default btn-sm" onclick="window.location.reload()">
@@ -19,46 +30,55 @@
             </button>
         </div>
     </div>
-    
+
+    @if(session('success'))
+        <div class="alert alert-success m-2">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <div class="card-body">
-        {{-- Komponen DataTable --}}
-        @php
-        $heads = [
-            'ID',
-            'NIM',
-            'Nama Mahasiswa',
-            ['label' => 'Prodi', 'width' => 20],
-            ['label' => 'Status Bayar (SIKEU)', 'width' => 15],
-            ['label' => 'Opsi', 'no-export' => true, 'width' => 5],
-        ];
-
-        $config = [
-            'language' => [ 
-                'url' => '//cdn.datatables.net/plug-ins/1.10.19/i18n/Indonesian.json' 
-            ],
-        ];
-        @endphp
-
-        <x-adminlte-datatable id="tableMahasiswa" :heads="$heads" :config="$config" striped hoverable bordered compressed>
-            {{-- Data Dummy untuk Testing Tampilan --}}
-            <tr>
-                <td>1</td>
-                <td>20240001</td>
-                <td>Budi Santoso</td>
-                <td>Teknik Informatika</td>
-                <td><span class="badge badge-success">Lunas</span></td>
-                <td>
-                    <nobr>
-                        <button class="btn btn-xs btn-default text-primary mx-1 shadow" title="Edit">
-                            <i class="fa fa-lg fa-fw fa-pen"></i>
-                        </button>
-                        <button class="btn btn-xs btn-default text-danger mx-1 shadow" title="Delete">
-                            <i class="fa fa-lg fa-fw fa-trash"></i>
-                        </button>
-                    </nobr>
-                </td>
-            </tr>
-        </x-adminlte-datatable>
+        <table id="tableMahasiswa" class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>NIM</th>
+                    <th>Nama Mahasiswa</th>
+                    <th>Program Studi</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($data as $item)
+                    <tr>
+                        <td>{{ $item->nim }}</td>
+                        <td>{{ $item->nama }}</td>
+                        <td>
+                            @if($item->id_prodi == 1)
+                                Sistem Informasi
+                            @elseif($item->id_prodi == 2)
+                                Teknik Informatika
+                            @elseif($item->id_prodi == 3)
+                                Teknik Komputer
+                            @elseif($item->id_prodi == 4)
+                                TRPL
+                            @else
+                                -
+                            @endif
+                        </td>
+                        <td>
+                            <nobr>
+                                <button class="btn btn-xs btn-default text-primary mx-1 shadow btn-edit" data-id="{{ $item->id }}">
+                                    <i class="fa fa-pen"></i>
+                                </button>
+                                <button class="btn btn-xs btn-default text-danger mx-1 shadow btn-delete" data-id="{{ $item->id }}">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </nobr>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
     </div>
 </div>
-@endsection
+@stop
