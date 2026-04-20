@@ -212,6 +212,28 @@
                 }
             });
         });
+
+        // 3. LOGIKA HAPUS DATA
+        $('.btn-delete').on('click', function() {
+            let id = $(this).data('id');
+            
+
+            if (confirm('Yakin ingin menghapus data mahasiswa ini?')) {
+                $.ajax({
+                    url: '/mahasiswa/hapus/' + id,
+                    type: 'DELETE',
+                    data: {
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        location.reload();
+                    },
+                    error: function(xhr) {
+                        alert("Terjadi kesalahan saat menghapus data.");
+                    }
+                });
+            }
+        });
     });
 </script>
 @stop

@@ -60,4 +60,15 @@ class MahasiswaController extends Controller
 
         return response()->json(['success' => true]);
     }
+
+    public function hapus($id)
+    {
+        $data = Mahasiswa::findOrFail($id);
+        $data->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Data berhasil dihapus'
+        ]);
+    }
 }

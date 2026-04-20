@@ -19,3 +19,5 @@ Route::post('/mahasiswa/simpan', [MahasiswaController::class, 'simpan']);
 Route::get('/mahasiswa/{id}', [MahasiswaController::class, 'show']);
 
 Route::put('/mahasiswa/{id}', [MahasiswaController::class, 'update']);
+
+Route::delete('/mahasiswa/hapus/{id}', [MahasiswaController::class, 'hapus']);
