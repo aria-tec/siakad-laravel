@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('nip')->unique();
             $table->string('nama');
-            $table->enum('jenis_pegawai', ['Dosen', 'Staff']);
-            $table->enum('status_kepegawaian', ['PNS', 'Kontrak', 'Tetap']);
+            $table->enum('jenis_pegawai', ['Dosen', 'Tenaga Kependidikan']);
+            $table->enum('status_kepegawaian', ['Tetap', 'Kontrak', 'PNS']);
             $table->integer('unit_kerja');
             $table->timestamps();
         });

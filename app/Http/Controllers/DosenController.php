@@ -9,7 +9,7 @@ class DosenController extends Controller
 {
     public function tampil()
     {
-        $data = Pegawai::all();
+        $data=Pegawai::where("jenis_pegawai", "Dosen")->get();
         return view('pegawai', ['data' => $data]);
     }
 }
