@@ -173,4 +173,46 @@
         </form>
     </div>
 </div>
+
+@section('js')
+<script>
+    $(document).ready(function() {
+        // 1. AMBIL DATA SAAT TOMBOL PENSIL DIKLIK
+        $('.btn-edit').on('click', function() {
+            let id = $(this).data('id');
+            
+            $.get('/mahasiswa/' + id, function(data) {
+                $('#edit_id').val(data.id);
+                $('#edit_nim').val(data.nim);
+                $('#edit_nama').val(data.nama);
+                $('#edit_prodi').val(data.id_prodi);
+                $('#edit_status').prop('checked', data.status_aktif == 1);
+                
+                $('#modalEdit').modal('show');
+            });
+        });
+
+        // 2. SIMPAN PERUBAHAN SAAT FORM DISUBMIT
+        $('#formEdit').on('submit', function(e) {
+            e.preventDefault();
+            let id = $('#edit_id').val();
+            
+            $.ajax({
+                url: '/mahasiswa/' + id,
+                type: 'PUT',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    nim: $('#edit_nim').val(),
+                    nama: $('#edit_nama').val(),
+                    prodi: $('#edit_prodi').val(),
+                    status_keaktifan: $('#edit_status').is(':checked') ? '1' : '0'
+                },
+                success: function() {
+                    location.reload();
+                }
+            });
+        });
+    });
+</script>
+@stop
 @stop

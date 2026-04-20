@@ -41,4 +41,23 @@ class MahasiswaController extends Controller
         // REDIRECT
         return redirect()->back()->with('success', 'Data mahasiswa berhasil ditambahkan');
     }
+
+    public function show($id)
+    {
+        return response()->json(Mahasiswa::findOrFail($id));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $mhs = Mahasiswa::findOrFail($id);
+
+        $mhs->update([
+            'nim' => $request->nim,
+            'nama' => $request->nama,
+            'id_prodi' => $request->prodi,
+            'status_aktif' => $request->status_keaktifan,
+        ]);
+
+        return response()->json(['success' => true]);
+    }
 }
