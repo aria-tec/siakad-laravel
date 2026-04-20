@@ -13,3 +13,5 @@ Route::get('/dosen', function () {
 });
 
 Route::get('/mahasiswa', [MahasiswaController::class, 'tampil']);
+
+Route::post('/mahasiswa/simpan', [MahasiswaController::class, 'simpan']);

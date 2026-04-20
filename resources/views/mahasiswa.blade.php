@@ -81,4 +81,96 @@
         </table>
     </div>
 </div>
+
+<div class="modal fade" id="modalEdit">
+    <div class="modal-dialog">
+        <form id="formEdit">
+            @csrf
+            <input type="hidden" id="edit_id">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Data Mahasiswa</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>NIM</label>
+                        <input type="text" id="edit_nim" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Nama</label>
+                        <input type="text" id="edit_nama" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Prodi</label>
+                        <select id="edit_prodi" class="form-control">
+                            <option value="1">Sistem Informasi</option>
+                            <option value="2">Teknik Informatika</option>
+                            <option value="3">Teknik Komputer</option>
+                            <option value="4">TRPL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" id="edit_status">
+                            <label class="custom-control-label" for="edit_status">Active</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Update</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="modalTambah" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <form action="/mahasiswa/simpan" method="POST">
+            @csrf
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Data Mahasiswa</h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>NIM</label>
+                        <input type="text" name="nim" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Mahasiswa</label>
+                        <input type="text" name="nama" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Program Studi</label>
+                        <select name="prodi" class="form-control">
+                            <option value="1">Sistem Informasi</option>
+                            <option value="2">Teknik Informatika</option>
+                            <option value="3">Teknik Komputer</option>
+                            <option value="4">TRPL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status Mahasiswa</label>
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" id="statusSwitch" name="status_keaktifan" value="active" checked>
+                            <label class="custom-control-label" for="statusSwitch">Active</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 @stop

@@ -20,4 +20,25 @@ class MahasiswaController extends Controller
         // Mengirim data ke view mahasiswa.blade.php
         return view('mahasiswa', ['data' => $data]);
     }
+
+    public function simpan(Request $request)
+    {
+        // VALIDASI
+        $request->validate([
+            'nim'   => 'required',
+            'nama'  => 'required|string|max:255',
+            'prodi' => 'required|string|max:100',
+        ]);
+
+        // SIMPAN DATA
+        Mahasiswa::create([
+            'nim'          => $request->nim,
+            'nama'         => $request->nama,
+            'id_prodi'     => $request->prodi,
+            'status_aktif' => $request->has('status_keaktifan') ? '1' : '0'
+        ]);
+
+        // REDIRECT
+        return redirect()->back()->with('success', 'Data mahasiswa berhasil ditambahkan');
+    }
 }
