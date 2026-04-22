@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: siakad
+    container_name: simpeg
     ports:
       - "9000:9000"
     volumes:
@@ -17,7 +17,7 @@ services:
   # Service untuk Database 
   db:
     image: mysql:8.4
-    container_name: siakad-mysql
+    container_name: simpeg-mysql
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
